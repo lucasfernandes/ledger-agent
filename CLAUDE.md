@@ -1,10 +1,10 @@
 # Project rules
 
-Source of truth: `docs/plan.md` (written in Brazilian Portuguese). Follow its sections, SQL, algorithms and acceptance criteria. If the plan and the code disagree, stop and ask instead of picking one silently.
+Source of truth: `docs/plan.en-US.md` (English). `docs/plan-pt-BR.md` is the Portuguese original; if the two differ, the pt-BR file wins and the discrepancy must be reported. Follow its sections, SQL, algorithms and acceptance criteria. If the plan and the code disagree, stop and ask instead of picking one silently.
 
 ## Language
 
-- All code, identifiers, comments, error messages, log messages, test names, commit messages, PR text and file names are in English, even though the plan is in Portuguese.
+- All code, identifiers, comments, error messages, log messages, test names, commit messages, PR text and file names are in English.
 - User-facing docs in the repo (README, `docs/decisions.md`) are in English unless told otherwise.
 
 ## Workflow
@@ -12,7 +12,7 @@ Source of truth: `docs/plan.md` (written in Brazilian Portuguese). Follow its se
 - Work on one slice at a time, in the order of section 23 of the plan. Do not start a slice before the previous one meets its acceptance criteria.
 - One commit per task, small and focused. Conventional commit prefixes (`feat:`, `fix:`, `test:`, `chore:`, `docs:`).
 - Before saying a task is done, run `npm run lint && npm test` and fix failures. Do not weaken or skip tests to make them pass.
-- Items tagged `[mão]` / `[hand]` in the plan are written by the developer. Do not implement them unless explicitly asked. Create the surrounding scaffolding, interfaces and tests, and leave a clearly marked `TODO(dev)` where the developer's code goes.
+- Items tagged `[hand]` in the plan (`[mão]` in the pt-BR file) are written by the developer. Do not implement them unless explicitly asked. Create the surrounding scaffolding, interfaces and tests, and leave a clearly marked `TODO(dev)` where the developer's code goes.
 - Do not add dependencies without a one-line justification in the commit message. Do not introduce tools, abstractions or patterns that the plan does not call for.
 - If something in the plan is ambiguous or missing, ask. Do not invent behavior for money, ordering, locking or event handling.
 
