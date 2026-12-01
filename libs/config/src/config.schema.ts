@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Environment variables from docs/plan.en-US.md section 6, plus API_PORT and HOST for the API
+// Environment variables from docs/plan.en-US.md section 6, plus API_PORT and API_HOST for the API
 // listener (not in the plan's table).
 // OLLAMA_CONTEXT_LENGTH is an Ollama server variable, not read by the app, so it is
 // documented in .env.example only.
@@ -36,7 +36,7 @@ function decodePassword(encoded: string): string | undefined {
 export const configSchema = z
   .object({
     API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-    HOST: z.string().trim().min(1, 'must not be empty').default('0.0.0.0'),
+    API_HOST: z.string().trim().min(1, 'must not be empty').default('0.0.0.0'),
 
     DATABASE_URL: postgresUrl.default('postgres://ledger:ledger@localhost:5432/ledger'),
     MCP_DB_PASSWORD: secret,

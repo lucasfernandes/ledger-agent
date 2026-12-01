@@ -8,7 +8,7 @@ async function main(): Promise<void> {
   const config = loadConfig();
   const app = await createApp(config, logger);
   app.enableShutdownHooks();
-  await app.listen({ port: config.API_PORT, host: config.HOST });
+  await app.listen({ port: config.API_PORT, host: config.API_HOST });
 }
 
 main().catch((error: unknown) => {
