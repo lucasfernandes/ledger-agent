@@ -1,0 +1,9 @@
+node_modules/
+**/dist/
+coverage/
+package-lock.json
+# Owned by the developer; not reformatted by tooling.
+docs/
+CLAUDE.md
+LICENSE
+.claude/

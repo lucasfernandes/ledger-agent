@@ -1,0 +1,15 @@
+// Editor, typecheck, lint and Jest config: sees all sources and tests and resolves
+// workspace packages to their sources. Builds use tsconfig.build.json (project references).
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "noEmit": true,
+    "types": ["node", "jest"],
+    "paths": {
+      "@ledger-agent/*": ["./libs/*/src"]
+    }
+  },
+  "include": ["apps/*/src", "libs/*/src"]
+}

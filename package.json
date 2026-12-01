@@ -1,0 +1,42 @@
+{
+  "name": "ledger-agent",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "libs/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "jest",
+    "test:unit": "jest --selectProjects unit",
+    "test:int": "jest --selectProjects integration",
+    "start:api": "node --env-file-if-exists=.env apps/api/dist/main.js",
+    "start:worker": "node --env-file-if-exists=.env apps/worker/dist/main.js",
+    "start:mcp": "node --env-file-if-exists=.env apps/mcp/dist/main.js",
+    "migrate": "node scripts/migrate.mjs up",
+    "migrate:down": "node scripts/migrate.mjs down"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@testcontainers/postgresql": "^12.2.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "node-pg-migrate": "^9.0.0",
+    "prettier": "^3.10.1",
+    "testcontainers": "^12.2.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
