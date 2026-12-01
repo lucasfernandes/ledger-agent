@@ -1,2 +1,6 @@
-// Placeholder: implemented in a later slice (see docs/plan.en-US.md section 5).
-export {};
+export {
+  SYSTEM_ACCOUNT_CODES,
+  SYSTEM_ACCOUNT_OWNER,
+  type SystemAccountCode,
+  seedSystemAccounts,
+} from './system-accounts';
