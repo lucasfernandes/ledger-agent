@@ -6,6 +6,7 @@
     "composite": false,
     "declaration": false,
     "noEmit": true,
+    "types": ["node", "jest"],
     "paths": {
       "@ledger-agent/*": ["./libs/*/src"]
     }
