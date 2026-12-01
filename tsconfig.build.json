@@ -3,11 +3,15 @@
   "references": [
     { "path": "libs/config/tsconfig.build.json" },
     { "path": "libs/db/tsconfig.build.json" },
+    { "path": "libs/observability/tsconfig.build.json" },
     { "path": "libs/ledger/tsconfig.build.json" },
     { "path": "libs/events/tsconfig.build.json" },
     { "path": "libs/provider/tsconfig.build.json" },
     { "path": "libs/reconciliation/tsconfig.build.json" },
     { "path": "libs/agent/tsconfig.build.json" },
-    { "path": "libs/rag/tsconfig.build.json" }
+    { "path": "libs/rag/tsconfig.build.json" },
+    { "path": "apps/api/tsconfig.build.json" },
+    { "path": "apps/worker/tsconfig.build.json" },
+    { "path": "apps/mcp/tsconfig.build.json" }
   ]
 }

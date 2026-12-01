@@ -1,0 +1,11 @@
+{
+  "name": "@ledger-agent/observability",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "pino": "^10.4.0"
+  }
+}

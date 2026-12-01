@@ -1,0 +1,10 @@
+{
+  "name": "@ledger-agent/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/main.js",
+  "dependencies": {
+    "@ledger-agent/observability": "*",
+    "pino": "^10.4.0"
+  }
+}
