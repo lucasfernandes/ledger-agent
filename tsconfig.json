@@ -8,6 +8,7 @@
     "noEmit": true,
     "types": ["node", "jest"],
     "paths": {
+      "@ledger-agent/db/testing": ["./libs/db/src/testing"],
       "@ledger-agent/ledger/testing": ["./libs/ledger/src/testing"],
       "@ledger-agent/*": ["./libs/*/src"]
     }
