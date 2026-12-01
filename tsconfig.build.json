@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "libs/ledger/tsconfig.build.json" },
+    { "path": "libs/events/tsconfig.build.json" },
+    { "path": "libs/provider/tsconfig.build.json" },
+    { "path": "libs/reconciliation/tsconfig.build.json" },
+    { "path": "libs/agent/tsconfig.build.json" },
+    { "path": "libs/rag/tsconfig.build.json" }
+  ]
+}
