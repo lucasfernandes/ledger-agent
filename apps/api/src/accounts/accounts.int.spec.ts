@@ -92,6 +92,30 @@ describe('account endpoints (integration)', () => {
       expect(rows).toEqual([{ owner: 'Ana', kind: 'customer', currency: 'USD' }]);
     });
 
+    it('stores the owner without surrounding whitespace', async () => {
+      const response = await app.inject({
+        method: 'POST',
+        url: '/accounts',
+        payload: { owner: '  Ana  ' },
+      });
+
+      expect(response.statusCode).toBe(201);
+      const { rows } = await db.pool.query('SELECT owner FROM accounts WHERE id = $1', [
+        response.json<{ id: string }>().id,
+      ]);
+      expect(rows).toEqual([{ owner: 'Ana' }]);
+    });
+
+    it('accepts 120 characters after trimming', async () => {
+      const response = await app.inject({
+        method: 'POST',
+        url: '/accounts',
+        payload: { owner: `  ${'a'.repeat(120)}  ` },
+      });
+
+      expect(response.statusCode).toBe(201);
+    });
+
     it('accepts an owner of 120 characters', async () => {
       const response = await app.inject({
         method: 'POST',
@@ -104,6 +128,7 @@ describe('account endpoints (integration)', () => {
 
     it.each([
       ['an empty owner', { owner: '' }],
+      ['a whitespace-only owner', { owner: '   ' }],
       ['an owner over 120 characters', { owner: 'a'.repeat(121) }],
       ['a missing owner', {}],
       ['a non-string owner', { owner: 42 }],

@@ -2,7 +2,8 @@ import { ENTRIES_DEFAULT_LIMIT, ENTRIES_MAX_LIMIT, isEntryId } from '@ledger-age
 import { z } from 'zod';
 
 export const createAccountBodySchema = z.object({
-  owner: z.string().min(1).max(120),
+  // Trimmed before the length checks: whitespace-only is rejected, stored owners have no padding.
+  owner: z.string().trim().min(1).max(120),
 });
 export type CreateAccountBody = z.output<typeof createAccountBodySchema>;
 
