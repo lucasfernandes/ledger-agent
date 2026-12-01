@@ -147,13 +147,63 @@ describe('loadConfig', () => {
     ]);
   });
 
-  it('compares the MCP password after URL decoding', () => {
-    const config = loadConfig({
-      ...requiredVars,
-      MCP_DB_PASSWORD: "it's$ecret",
-      MCP_DATABASE_URL: "postgres://mcp_readonly:it's%24ecret@localhost:5432/ledger",
+  describe('MCP password consistency', () => {
+    // Raw password -> percent-encoded form used in MCP_DATABASE_URL.
+    it.each([
+      ['$', 'pa$$word', 'pa%24%24word'],
+      ["'", "it's", 'it%27s'],
+      ['@', 'user@host', 'user%40host'],
+      ['%', '100%sure', '100%25sure'],
+      ["$, ', @ and %", "a$b'c@d%e", 'a%24b%27c%40d%25e'],
+    ])('accepts a password containing %s when it is percent-encoded', (_chars, raw, encoded) => {
+      const config = loadConfig({
+        ...requiredVars,
+        MCP_DB_PASSWORD: raw,
+        MCP_DATABASE_URL: `postgres://mcp_readonly:${encoded}@localhost:5432/ledger`,
+      });
+
+      expect(config.MCP_DB_PASSWORD).toBe(raw);
     });
 
-    expect(config.MCP_DB_PASSWORD).toBe("it's$ecret");
+    it("accepts $ and ' left unencoded, since they are valid in the userinfo", () => {
+      const config = loadConfig({
+        ...requiredVars,
+        MCP_DB_PASSWORD: "it's$ecret",
+        MCP_DATABASE_URL: "postgres://mcp_readonly:it's$ecret@localhost:5432/ledger",
+      });
+
+      expect(config.MCP_DB_PASSWORD).toBe("it's$ecret");
+    });
+
+    it('does not decode MCP_DB_PASSWORD itself', () => {
+      const error = captureError(() =>
+        loadConfig({
+          ...requiredVars,
+          MCP_DB_PASSWORD: 'a%40b',
+          MCP_DATABASE_URL: 'postgres://mcp_readonly:a%40b@localhost:5432/ledger',
+        }),
+      );
+
+      expect(error.issues).toEqual([
+        { variable: 'MCP_DATABASE_URL', message: 'password must equal MCP_DB_PASSWORD' },
+      ]);
+    });
+
+    it('reports malformed percent-encoding instead of crashing', () => {
+      const error = captureError(() =>
+        loadConfig({
+          ...requiredVars,
+          MCP_DB_PASSWORD: '100%sure',
+          MCP_DATABASE_URL: 'postgres://mcp_readonly:100%sure@localhost:5432/ledger',
+        }),
+      );
+
+      expect(error.issues).toEqual([
+        {
+          variable: 'MCP_DATABASE_URL',
+          message: 'password has invalid percent-encoding (encode % as %25)',
+        },
+      ]);
+    });
   });
 });
