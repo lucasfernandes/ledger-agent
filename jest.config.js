@@ -16,7 +16,10 @@ const shared = {
   },
   transformIgnorePatterns: [`^(?!.*/node_modules/(${esmPackages})/).*/node_modules/`],
   moduleFileExtensions: ['ts', 'js', 'json'],
-  moduleNameMapper: { '^@ledger-agent/([^/]+)$': '<rootDir>/libs/$1/src' },
+  moduleNameMapper: {
+    '^@ledger-agent/([^/]+)/testing$': '<rootDir>/libs/$1/src/testing',
+    '^@ledger-agent/([^/]+)$': '<rootDir>/libs/$1/src',
+  },
 };
 
 /** @type {import('jest').Config} */
