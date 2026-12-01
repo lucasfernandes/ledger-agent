@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-// Environment variables from docs/plan.en-US.md section 6.
+// Environment variables from docs/plan.en-US.md section 6, plus API_PORT and HOST for the API
+// listener (not in the plan's table).
 // OLLAMA_CONTEXT_LENGTH is an Ollama server variable, not read by the app, so it is
 // documented in .env.example only.
 
@@ -25,6 +26,9 @@ const cronExpression = z
 
 export const configSchema = z
   .object({
+    API_PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    HOST: z.string().trim().min(1, 'must not be empty').default('0.0.0.0'),
+
     DATABASE_URL: postgresUrl.default('postgres://ledger:ledger@localhost:5432/ledger'),
     MCP_DB_PASSWORD: secret,
     MCP_DATABASE_URL: postgresUrl,

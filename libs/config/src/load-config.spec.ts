@@ -25,6 +25,8 @@ describe('loadConfig', () => {
 
     expect(config).toEqual({
       ...requiredVars,
+      API_PORT: 3000,
+      HOST: '0.0.0.0',
       DATABASE_URL: 'postgres://ledger:ledger@localhost:5432/ledger',
       LLM_BASE_URL: 'http://localhost:11434/v1',
       LLM_MODEL: 'qwen2.5:7b',
@@ -64,6 +66,25 @@ describe('loadConfig', () => {
     expect(config.AGENT_MAX_STEPS).toBe(12);
     expect(config.AGENT_TEMPERATURE).toBe(0);
     expect(config.RECONCILE_GRACE_SECONDS).toBe(0);
+  });
+
+  it('reads API_PORT and HOST', () => {
+    const config = loadConfig({ ...requiredVars, API_PORT: '8080', HOST: '127.0.0.1' });
+
+    expect(config.API_PORT).toBe(8080);
+    expect(config.HOST).toBe('127.0.0.1');
+  });
+
+  it.each(['0', '65536', '80.5', 'http'])('rejects API_PORT=%s', (value) => {
+    const error = captureError(() => loadConfig({ ...requiredVars, API_PORT: value }));
+
+    expect(error.issues.map((issue) => issue.variable)).toEqual(['API_PORT']);
+  });
+
+  it('rejects an empty HOST', () => {
+    const error = captureError(() => loadConfig({ ...requiredVars, HOST: ' ' }));
+
+    expect(error.issues.map((issue) => issue.variable)).toEqual(['HOST']);
   });
 
   it('ignores variables outside the schema', () => {
